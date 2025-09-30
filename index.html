@@ -1,0 +1,64 @@
+
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PPL Tracker">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>PPL Workout Tracker</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <div class="title">PPL Workout Tracker</div>
+      </div>
+      <div class="controls">
+        <input type="date" id="date" aria-label="Data">
+        <select id="day" aria-label="Dzień treningowy">
+          <option>Push</option>
+          <option>Pull</option>
+          <option>Legs</option>
+        </select>
+        <select id="week" aria-label="Tydzień">
+          <option value="1">Tydzień 1</option>
+          <option value="2">Tydzień 2</option>
+          <option value="3">Tydzień 3 (+)</option>
+          <option value="4">Tydzień 4</option>
+          <option value="5">Tydzień 5 (+)</option>
+          <option value="6">Tydzień 6</option>
+          <option value="7">Tydzień 7 (+)</option>
+          <option value="8">Tydzień 8 (deload)</option>
+        </select>
+        <button id="save" class="primary">Zapisz</button>
+        <button id="auto">Auto‑progresja</button>
+        <button id="export">Eksport</button>
+        <label class="ghost" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+          Import <input id="import" type="file" accept="application/json" style="display:none">
+        </label>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="small">
+        Wybierz dzień (**Push / Pull / Legs**) i <b>tydzień 1–8</b>. Wpisuj <b>ciężar i powtórzenia</b> lub użyj <b>Auto‑progresji</b> (doda sugerowane kg i zakres powtórzeń zgodnie z planem). Kliknij <b>Zapisz</b> – dane zostaną zapisane w pamięci telefonu (offline).<br>
+        <hr class="sep">
+        <b>Ustaw bazę (T1)</b> w każdym ćwiczeniu – to ciężar startowy. Aplikacja zasugeruje progres w tyg. 3/5/7 i deload w 8.<br>
+        <hr class="sep">
+        <b>iPhone (iOS):</b> otwórz w Safari → Udostępnij → <i>Do ekranu początkowego</i> (apka PWA działa jak natywna).
+      </div>
+    </div>
+
+    <div id="root"></div>
+
+    <div class="kudos">Made for Michał • PPL 8 tygodni • offline PWA</div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
