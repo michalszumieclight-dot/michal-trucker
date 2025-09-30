@@ -1,7 +1,7 @@
 {
-  "name": "PPL Workout Tracker",
-  "short_name": "PPL Tracker",
-  "description": "PPL (Push–Pull–Legs) • 8 tygodni • zapis ciężarów offline • eksport/import",
+  "name": "PPL Tracker Pro",
+  "short_name": "PPL Pro",
+  "description": "PPL (Push–Pull–Legs) • alternatywy ćwiczeń • wykresy progresu • harmonogram (ICS) • offline",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0f1115",

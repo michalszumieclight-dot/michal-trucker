@@ -6,19 +6,37 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="PPL Tracker">
+  <meta name="apple-mobile-web-app-title" content="PPL Pro">
   <link rel="apple-touch-icon" href="icon-192.png">
   <link rel="manifest" href="manifest.webmanifest">
-  <title>PPL Workout Tracker</title>
+  <title>PPL Tracker Pro</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="container">
     <div class="header">
       <div class="brand">
         <div class="logo"></div>
-        <div class="title">PPL Workout Tracker</div>
+        <div class="title">PPL Tracker Pro</div>
       </div>
+      <div class="row">
+        <button id="notif" class="ghost">🔔 Powiadomienia</button>
+        <button id="export" class="ghost">Eksport</button>
+        <label class="ghost" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+          Import <input id="import" type="file" accept="application/json" style="display:none">
+        </label>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" data-tab="dziennik">Dziennik</div>
+      <div class="tab" data-tab="progres">Progres</div>
+      <div class="tab" data-tab="harmonogram">Harmonogram</div>
+    </div>
+
+    <!-- DZIENNIK -->
+    <div id="tab-dziennik">
       <div class="controls">
         <input type="date" id="date" aria-label="Data">
         <select id="day" aria-label="Dzień treningowy">
@@ -37,27 +55,57 @@
           <option value="8">Tydzień 8 (deload)</option>
         </select>
         <button id="save" class="primary">Zapisz</button>
-        <button id="auto">Auto‑progresja</button>
-        <button id="export">Eksport</button>
-        <label class="ghost" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
-          Import <input id="import" type="file" accept="application/json" style="display:none">
-        </label>
+        <button id="auto" class="ghost">Auto‑progresja</button>
       </div>
+
+      <div class="card small">
+        Każdy slot ma <b>alternatywy ćwiczeń</b>. Wybierz z listy, ustaw <b>bazę (T1)</b>, skorzystaj z <b>Auto‑progresji</b> i kliknij <b>Zapisz</b>.
+      </div>
+
+      <div id="root"></div>
     </div>
 
-    <div class="card">
-      <div class="small">
-        Wybierz dzień (**Push / Pull / Legs**) i <b>tydzień 1–8</b>. Wpisuj <b>ciężar i powtórzenia</b> lub użyj <b>Auto‑progresji</b> (doda sugerowane kg i zakres powtórzeń zgodnie z planem). Kliknij <b>Zapisz</b> – dane zostaną zapisane w pamięci telefonu (offline).<br>
+    <!-- PROGRES -->
+    <div id="tab-progres" class="hidden">
+      <div class="card">
+        <div class="row">
+          <select id="exSelect"></select>
+          <select id="metric">
+            <option value="top_weight">Najcięższa seria (kg)</option>
+            <option value="top_reps">Najlepsze powtórzenia (reps)</option>
+            <option value="e1rm">Szac. 1RM (kg)</option>
+            <option value="volume">Objętość dnia (kg)</option>
+          </select>
+          <button id="refreshChart" class="primary">Pokaż wykres</button>
+          <button id="csv" class="ghost">CSV</button>
+        </div>
         <hr class="sep">
-        <b>Ustaw bazę (T1)</b> w każdym ćwiczeniu – to ciężar startowy. Aplikacja zasugeruje progres w tyg. 3/5/7 i deload w 8.<br>
-        <hr class="sep">
-        <b>iPhone (iOS):</b> otwórz w Safari → Udostępnij → <i>Do ekranu początkowego</i> (apka PWA działa jak natywna).
+        <canvas id="chart" height="280"></canvas>
       </div>
+      <div class="card small">1RM = Epley: w*(1+reps/30). Objętość = suma (w*reps) w danym dniu.</div>
     </div>
 
-    <div id="root"></div>
+    <!-- HARMONOGRAM -->
+    <div id="tab-harmonogram" class="hidden">
+      <div class="card">
+        <div class="row">
+          <label>Start (data): <input type="date" id="schedDate"></label>
+          <label>Godzina: <input type="time" id="schedTime" value="18:00"></label>
+        </div>
+        <hr class="sep">
+        <div class="row">
+          <label><input type="checkbox" class="wd" value="MO" checked> Pon – Push</label>
+          <label><input type="checkbox" class="wd" value="WE" checked> Śr – Pull</label>
+          <label><input type="checkbox" class="wd" value="FR" checked> Pt – Legs</label>
+        </div>
+        <div class="row">
+          <button id="makeICS" class="primary">Pobierz kalendarz (ICS) z przypomnieniami</button>
+        </div>
+      </div>
+      <div class="card small">Włącz też 🔔, aby apka przypomniała Ci (gdy jest otwarta), że jutro przypada dany trening.</div>
+    </div>
 
-    <div class="kudos">Made for Michał • PPL 8 tygodni • offline PWA</div>
+    <div class="kudos">Made for Michał • PPL Pro • alternatywy ćwiczeń • offline PWA</div>
   </div>
   <script src="app.js"></script>
 </body>
